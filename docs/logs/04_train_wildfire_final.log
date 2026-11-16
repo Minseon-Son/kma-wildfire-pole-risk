@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/sonminseon/Downloads/기상청빅콘테스트/code/fire_risk_final_code/04_train_track.py", line 20, in <module>
+    import lightgbm as lgb
+ModuleNotFoundError: No module named 'lightgbm'

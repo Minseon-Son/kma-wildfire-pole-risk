@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/sonminseon/Downloads/기상청빅콘테스트/code/fire_risk_final_code/05_make_submission_from_predictions.py", line 39, in <module>
+    main(args.track, args.fold, args.source, args.agg)
+  File "/Users/sonminseon/Downloads/기상청빅콘테스트/code/fire_risk_final_code/05_make_submission_from_predictions.py", line 14, in main
+    raise FileNotFoundError(pred_path)
+FileNotFoundError: /Users/sonminseon/Downloads/기상청빅콘테스트/model_outputs/wildfire/final/test_predictions.parquet

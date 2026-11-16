@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/sonminseon/Downloads/기상청빅콘테스트/code/fire_risk_final_code/06_shap_analysis_track.py", line 12, in <module>
+    import shap
+ModuleNotFoundError: No module named 'shap'
