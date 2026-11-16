@@ -1,0 +1,12 @@
+numpy
+pandas
+geopandas
+rasterio
+scipy
+pyproj
+pyarrow
+duckdb
+lightgbm
+scikit-learn
+tqdm
+streamlit

@@ -1,0 +1,18 @@
+# 데이터는 용량 때문에 제외 (코드·문서만 저장소에 포함)
+/00_raw/
+/01_preprocessed_data/
+/Cleaned_data/
+/model_dataset/
+/model_outputs/
+/model_reports/
+/eval_result_season_11_5/
+*.pdf
+*.csv
+!docs/*.csv
+*.gpkg
+*.tif
+*.parquet
+*.zip
+__pycache__/
+.DS_Store
+.vscode/

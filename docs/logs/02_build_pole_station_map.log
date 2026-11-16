@@ -1,0 +1,3 @@
+[pole] /Users/sonminseon/Downloads/기상청빅콘테스트/Cleaned_data/pole_meta_v2.gpkg
+[station] built-in 14 ASOS coords
+saved: /Users/sonminseon/Downloads/기상청빅콘테스트/model_dataset/pole_station_map.csv shape=(1387831, 3)

@@ -1,0 +1,57 @@
+[pole] /Users/sonminseon/Downloads/기상청빅콘테스트/Cleaned_data/pole_meta_v2.gpkg
+[static] loading
+  terrain: terrain_features_v2.csv (1387831, 29)
+  trail: pole_trail_features.csv (1387831, 43)
+[static] shape=(1387831, 81)
+[station map] pole_station_map.csv (1387831, 3)
+[weather lag1] weather_wind_dry_2014_2025_final.csv (61362, 35)
+[landcover 2017] pole_landcover_features_2017.csv (1387831, 122)
+[landcover 2019] pole_landcover_features_2019.csv (1387831, 122)
+[landcover 2021] pole_landcover_features_2021.csv (1387831, 122)
+[landcover 2023] pole_landcover_features_2023.csv (1387831, 122)
+[landcover 2025] pole_landcover_features_2025.csv (1387831, 122)
+[forest 2015_2019] forest_features_2015_2019.csv (1387831, 58)
+[forest 2020_2024] forest_features_2020_2024.csv (1387831, 58)
+[forest 2025] forest_features_2025.csv (1387831, 58)
+[events wildfire] wildfire_cleaned.csv (978, 12), 2014-01-13~2025-08-28
+[pairs wildfire 3000m] (3203950, 7)
+[pairs wildfire 100m] (2965, 7)
+[pairs wildfire 500m] (98014, 7)
+[pairs wildfire 1000m] (390722, 7)
+[pairs wildfire 3000m] (3203950, 7)
+[pairs wildfire 5000m] (8443676, 7)
+[skeleton train [2014, 2015, 2016, 2017]] shape=(8162007, 5) pos=1172007 pos_rate=0.143593
+[skeleton val [2018]] shape=(7592029, 5) pos=152029 pos_rate=0.020025
+[history features] start
+  radius 100 done
+  radius 500 done
+  radius 1000 done
+  radius 3000 done
+  radius 5000 done
+[history features] start
+  radius 100 done
+  radius 500 done
+  radius 1000 done
+  radius 3000 done
+  radius 5000 done
+Traceback (most recent call last):
+  File "/Users/sonminseon/Downloads/기상청빅콘테스트/code/fire_risk_final_code/03_build_track_dataset.py", line 448, in <module>
+    main(args.track)
+  File "/Users/sonminseon/Downloads/기상청빅콘테스트/code/fire_risk_final_code/03_build_track_dataset.py", line 413, in main
+    train.to_parquet(out_dir / 'train.parquet', index=False, compression='snappy')
+  File "/opt/miniconda3/lib/python3.12/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pandas/core/frame.py", line 3113, in to_parquet
+    return to_parquet(
+           ^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pandas/io/parquet.py", line 476, in to_parquet
+    impl = get_engine(engine)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.12/site-packages/pandas/io/parquet.py", line 67, in get_engine
+    raise ImportError(
+ImportError: Unable to find a usable engine; tried using: 'pyarrow', 'fastparquet'.
+A suitable version of pyarrow or fastparquet is required for parquet support.
+Trying to import the above resulted in these errors:
+ - Missing optional dependency 'pyarrow'. pyarrow is required for parquet support. Use pip or conda to install pyarrow.
+ - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.
