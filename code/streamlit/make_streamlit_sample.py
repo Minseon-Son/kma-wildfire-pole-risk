@@ -110,7 +110,7 @@ print("sample rows:", len(pole_sample))
 
 def sample_csv_by_pole_id(file_path, pole_ids):
     if not file_path.exists():
-        print(f"⚠️ 파일 없음: {file_path.name}")
+        print(f"파일 없음: {file_path.name}")
         return None
 
     print(f"▶ pole_id 기준 샘플링: {file_path.name}")
@@ -306,7 +306,7 @@ if meta_path.exists():
         print("  geopandas 로드 실패 → meta 건너뜀")
         print("  reason:", e)
 else:
-    print("⚠️ pole_meta_v2.gpkg 없음")
+    print("pole_meta_v2.gpkg 없음")
 
 
 # =========================================================
@@ -326,7 +326,7 @@ print("main columns:", main.shape[1])
 
 def save_general_sample(file_path, out_name, n=None):
     if not file_path.exists():
-        print(f"⚠️ 파일 없음: {file_path.name}")
+        print(f"파일 없음: {file_path.name}")
         return None
 
     print(f"▶ 일반 샘플링: {file_path.name}")
@@ -387,6 +387,6 @@ for csv_file in sorted(OUT_DIR.glob("*.csv")):
 summary = pd.DataFrame(summary_rows)
 save_csv(summary, "sample_summary.csv")
 
-print("✅ 전체 완료")
+print("전체 완료")
 print("저장 폴더:", OUT_DIR)
 print(summary)

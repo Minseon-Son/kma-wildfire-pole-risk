@@ -391,7 +391,7 @@ for radius_m in RADIUS_LIST_M:
 
 eval_base[save_cols].to_csv(eval_path, index=False, encoding="utf-8-sig")
 
-print("\n✅ 완료")
+print("\n완료")
 print("pole-level metrics:", metrics_path)
 print("event-level capture:", event_path)
 print("eval data:", eval_path)

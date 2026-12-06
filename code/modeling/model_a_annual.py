@@ -115,16 +115,16 @@ def check_input_files():
 
     for p in required:
         if Path(p).exists():
-            print(f"✅ {p}")
+            print(f"{p}")
         else:
-            print(f"❌ 없음: {p}")
+            print(f"없음: {p}")
 
     for y in range(2014, 2023):
         try:
             f = find_pole_fire_file(y)
-            print(f"✅ pole_fire {y}: {f}")
+            print(f"pole_fire {y}: {f}")
         except Exception as e:
-            print(f"❌ pole_fire {y}: {e}")
+            print(f"pole_fire {y} 오류: {e}")
 
     print()
 
@@ -282,7 +282,7 @@ def find_pole_fire_file(year):
 # =========================================================
 def make_yearly_labels():
     if LABEL_PARQUET.exists():
-        print(f"✅ label 이미 존재: {LABEL_PARQUET}")
+        print(f"label 이미 존재: {LABEL_PARQUET}")
         return
 
     print("▶ label 생성 중: target_year별 FFDRI >= 80 여부")
@@ -308,7 +308,7 @@ def make_yearly_labels():
     con.execute(query)
     con.close()
 
-    print(f"✅ label 저장 완료: {LABEL_PARQUET}")
+    print(f"label 저장 완료: {LABEL_PARQUET}")
 
 
 # =========================================================
@@ -316,7 +316,7 @@ def make_yearly_labels():
 # =========================================================
 def make_weather_yearly_features():
     if WEATHER_YEARLY_PARQUET.exists():
-        print(f"✅ weather yearly feature 이미 존재: {WEATHER_YEARLY_PARQUET}")
+        print(f"weather yearly feature 이미 존재: {WEATHER_YEARLY_PARQUET}")
         return
 
     print("▶ weather yearly raw feature 생성 중")
@@ -395,7 +395,7 @@ def make_weather_yearly_features():
 
     out.to_parquet(str(WEATHER_YEARLY_PARQUET), index=False)
 
-    print(f"✅ weather yearly feature 저장 완료: {WEATHER_YEARLY_PARQUET}")
+    print(f"weather yearly feature 저장 완료: {WEATHER_YEARLY_PARQUET}")
 
 
 # =========================================================
@@ -636,7 +636,7 @@ def make_fire_features_for_year(year, lookup):
     out_path = FIRE_FEATURE_DIR / f"fire_features_{year}.parquet"
 
     if out_path.exists():
-        print(f"✅ {year} fire feature 이미 존재: {out_path}")
+        print(f"{year} fire feature 이미 존재: {out_path}")
         return
 
     csv_path = find_pole_fire_file(year)
@@ -708,7 +708,7 @@ def make_fire_features_for_year(year, lookup):
     if not success:
         raise RuntimeError(f"{year} fire feature 생성 실패: {csv_path}")
 
-    print(f"✅ {year} fire feature 저장 완료: {out_path}")
+    print(f"{year} fire feature 저장 완료: {out_path}")
 
 
 def make_all_fire_features():
@@ -807,7 +807,7 @@ def make_annual_dataset_for_target_year(target_year):
     out_path = ANNUAL_DATASET_DIR / f"annual_dataset_target_{target_year}.parquet"
 
     if out_path.exists():
-        print(f"✅ annual dataset 이미 존재: {out_path}")
+        print(f"annual dataset 이미 존재: {out_path}")
         return
 
     print(f"\n▶ target_year={target_year} annual dataset 생성 중")
@@ -903,7 +903,7 @@ def make_annual_dataset_for_target_year(target_year):
     df.to_parquet(str(out_path), index=False)
 
     print(
-        f"✅ annual dataset 저장 완료: {out_path} | "
+        f"annual dataset 저장 완료: {out_path} | "
         f"rows={len(df):,}, cols={len(df.columns):,}"
     )
 
@@ -943,7 +943,7 @@ def maybe_sample_train(df):
     if len(df) <= MAX_TRAIN_ROWS:
         return df
 
-    print(f"⚠️ train rows가 커서 샘플링: {len(df):,} -> {MAX_TRAIN_ROWS:,}")
+    print(f"train rows가 커서 샘플링: {len(df):,} -> {MAX_TRAIN_ROWS:,}")
 
     pos = df[df["y_highrisk_80"] == 1]
     neg = df[df["y_highrisk_80"] == 0]
@@ -1222,7 +1222,7 @@ def train_model():
     model_path = OUT_DIR / "model_a_annual_lightgbm.txt"
     model.booster_.save_model(str(model_path))
 
-    print("\n✅ 저장 완료")
+    print("\n저장 완료")
     print(f"metrics           : {result_path}")
     print(f"test predictions  : {pred_path}")
     print(f"feature importance: {fi_path}")
@@ -1247,4 +1247,4 @@ if __name__ == "__main__":
     make_all_annual_datasets()
     train_model()
 
-    print("\n🎉 전체 완료")
+    print("\n전체 완료")

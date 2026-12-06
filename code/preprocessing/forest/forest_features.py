@@ -671,4 +671,4 @@ print("save:", OUT_PATH)
 
 out.to_csv(OUT_PATH, index=False, encoding="utf-8-sig")
 
-print("\n✅ 완료")
+print("\n완료")

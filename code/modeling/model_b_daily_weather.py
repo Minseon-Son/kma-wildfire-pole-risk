@@ -140,14 +140,14 @@ def check_inputs():
     ]
 
     for p in paths:
-        print(("✅" if Path(p).exists() else "❌"), p)
+        print(("" if Path(p).exists() else ""), p)
 
     for y in range(2014, 2023):
         p = FIRE_FEATURE_DIR / f"fire_features_{y}.parquet"
-        print(("✅" if p.exists() else "❌"), p)
+        print(("" if p.exists() else ""), p)
 
     if ADD_PAST_WEATHER_YEARLY:
-        print(("✅" if WEATHER_YEARLY_PARQUET.exists() else "❌"), WEATHER_YEARLY_PARQUET)
+        print(("" if WEATHER_YEARLY_PARQUET.exists() else ""), WEATHER_YEARLY_PARQUET)
 
 
 # =========================================================
@@ -288,7 +288,7 @@ def sample_daily_labels_for_year(year, mode):
     out_path = DATASET_DIR / f"daily_labels_{year}_{mode}.parquet"
 
     if out_path.exists():
-        print(f"✅ label sample 이미 존재: {out_path}")
+        print(f"label sample 이미 존재: {out_path}")
         return pd.read_parquet(str(out_path))
 
     print(f"\n▶ {year} daily label sample 생성 중 | mode={mode}")
@@ -356,7 +356,7 @@ def sample_daily_labels_for_year(year, mode):
     df.to_parquet(str(out_path), index=False)
 
     print(
-        f"✅ 저장: {out_path} | rows={len(df):,} | "
+        f"저장: {out_path} | rows={len(df):,} | "
         f"pos_rate={df['y_highrisk_80'].mean():.4f}"
     )
 
@@ -435,7 +435,7 @@ def merge_past_weather_yearly(df, target_year):
         return df
 
     if not WEATHER_YEARLY_PARQUET.exists():
-        print("⚠️ weather yearly feature 없음. past yearly weather는 생략.")
+        print("weather yearly feature 없음. past yearly weather는 생략.")
         return df
 
     weather_yearly = pd.read_parquet(str(WEATHER_YEARLY_PARQUET))
@@ -477,7 +477,7 @@ def make_daily_dataset_for_year(year, mode, static_df, weather_daily):
     out_path = DATASET_DIR / f"daily_dataset_{year}_{mode}.parquet"
 
     if out_path.exists():
-        print(f"✅ daily dataset 이미 존재: {out_path}")
+        print(f"daily dataset 이미 존재: {out_path}")
         return
 
     labels = sample_daily_labels_for_year(year, mode)
@@ -506,7 +506,7 @@ def make_daily_dataset_for_year(year, mode, static_df, weather_daily):
     df.to_parquet(str(out_path), index=False)
 
     print(
-        f"✅ 저장 완료: {out_path} | rows={len(df):,}, "
+        f"저장 완료: {out_path} | rows={len(df):,}, "
         f"cols={len(df.columns):,}, pos_rate={df['y_highrisk_80'].mean():.4f}"
     )
 
@@ -785,7 +785,7 @@ def train_model():
     model_path = OUT_DIR / "model_b_daily_lightgbm.txt"
     model.booster_.save_model(str(model_path))
 
-    print("\n✅ 저장 완료")
+    print("\n저장 완료")
     print(f"metrics           : {metrics_path}")
     print(f"test predictions  : {pred_path}")
     print(f"feature importance: {fi_path}")
@@ -804,4 +804,4 @@ if __name__ == "__main__":
     make_all_daily_datasets()
     train_model()
 
-    print("\n🎉 B 모델 전체 완료")
+    print("\nB 모델 전체 완료")
