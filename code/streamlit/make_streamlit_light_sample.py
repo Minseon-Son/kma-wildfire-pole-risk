@@ -6,7 +6,7 @@ OUT_DIR = BASE_DIR / "app_light"
 OUT_DIR.mkdir(exist_ok=True)
 
 RANDOM_STATE = 42
-N_PER_GROUP = 4000   # priority / high_risk / normal 각각 4000개 → 총 약 12,000개
+N_PER_GROUP = 4000   # priority / high_risk / normal 각각 4000개 -> 총 약 12,000개
 N_WEATHER = 20000
 
 
@@ -80,7 +80,7 @@ def join_light(base, file_name, prefix, base_cols=None, keywords=None):
     df = df.rename(columns=rename)
 
     out = base.merge(df, on="pole_id", how="left")
-    print(f"joined: {file_name} → shape={out.shape}")
+    print(f"joined: {file_name} -> shape={out.shape}")
     return out
 
 

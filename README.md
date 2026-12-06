@@ -23,7 +23,7 @@
 ```
 code/
 ├── preprocessing/
-│   ├── fire_history/   산불 이력 → 전신주 매칭(BallTree), 반경·기간별 이력 피처
+│   ├── fire_history/   산불 이력 -> 전신주 매칭(BallTree), 반경·기간별 이력 피처
 │   ├── terrain/        DEM 파생 지형 피처, 상대고도
 │   ├── forest/         임상도 기반 산림구조 피처, 임상지수
 │   ├── landcover/      토지피복 병합·래스터화, 100m–5km 버퍼 비율·면적

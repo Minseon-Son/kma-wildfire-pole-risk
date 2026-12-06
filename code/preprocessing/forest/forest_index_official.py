@@ -43,7 +43,7 @@ def official_forest_index(frtp_cd):
     혼효림 = 3
     활엽수림 = 10
 
-    죽림/비산림은 공식 산식에 명시 없음 → 0 처리
+    죽림/비산림은 공식 산식에 명시 없음 -> 0 처리
     """
     forest_type = get_forest_type_name(frtp_cd)
 

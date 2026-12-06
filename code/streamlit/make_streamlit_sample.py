@@ -118,7 +118,7 @@ def sample_csv_by_pole_id(file_path, pole_ids):
     cols = pd.read_csv(file_path, nrows=0).columns.tolist()
 
     if "pole_id" not in cols:
-        print(f"  pole_id 없음 → 건너뜀: {file_path.name}")
+        print(f"  pole_id 없음 -> 건너뜀: {file_path.name}")
         return None
 
     chunks = []
@@ -300,10 +300,10 @@ if meta_path.exists():
 
             print(f"  rows: {len(meta):,}, columns: {meta.shape[1]:,}")
         else:
-            print("  pole_id 컬럼 없음 → meta 건너뜀")
+            print("  pole_id 컬럼 없음 -> meta 건너뜀")
 
     except Exception as e:
-        print("  geopandas 로드 실패 → meta 건너뜀")
+        print("  geopandas 로드 실패 -> meta 건너뜀")
         print("  reason:", e)
 else:
     print("pole_meta_v2.gpkg 없음")

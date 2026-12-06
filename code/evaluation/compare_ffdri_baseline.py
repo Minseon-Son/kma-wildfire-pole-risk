@@ -223,7 +223,7 @@ try:
     ffdri_agg = duckdb.query(query).to_df()
 
 except Exception as e:
-    print("duckdb 실패 → pandas로 진행:", e)
+    print("duckdb 실패 -> pandas로 진행:", e)
 
     ffdri = pd.read_parquet(FFDRI_PATH, columns=["pole_id", "date", "ffdri"])
     ffdri["pole_id"] = ffdri["pole_id"].astype(str)
